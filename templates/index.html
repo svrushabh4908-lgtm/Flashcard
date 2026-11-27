@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev-Term Flashcards</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/"> <span class="brand-icon">{" "}</span> Dev-Term <span>Flashcards</span></a>
+        <span class="top-note">Learn a term. One card at a time.</span>
+    </header>
+
+    <main class="page-wrap">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">YOUR LITTLE CODING COMPANION</p>
+                <h1>Make tech terms<br><span>easy to remember.</span></h1>
+                <p class="hero-copy">Flip through simple explanations, test what you know, and build your own coding vocabulary.</p>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="floating-card card-one">&lt;/&gt;</div>
+                <div class="floating-card card-two">101</div>
+                <div class="floating-card card-three">{ }</div>
+                <div class="spark spark-one">✦</div>
+                <div class="spark spark-two">✧</div>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-box stat-purple"><span class="stat-icon">▣</span><div><strong id="total-count">0</strong><small>Total cards</small></div></article>
+            <article class="stat-box stat-green"><span class="stat-icon">✓</span><div><strong id="learned-count">0</strong><small>Learned</small></div></article>
+            <article class="stat-box stat-orange"><span class="stat-icon">↗</span><div><strong id="remaining-count">0</strong><small>Still to learn</small></div></article>
+        </section>
+
+        <section class="workspace">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">STUDY SPACE</p>
+                    <h2>Your flashcards</h2>
+                </div>
+                <button class="primary-btn" id="show-form-btn">＋ Add a card</button>
+            </div>
+
+            <form class="add-form hidden" id="card-form">
+                <div class="form-heading"><h3>Add a new flashcard</h3><button type="button" class="close-btn" id="close-form-btn">×</button></div>
+                <div class="form-grid">
+                    <label>Programming term<input id="term-input" maxlength="100" placeholder="e.g. API" required></label>
+                    <label>Category
+                        <select id="category-input">
+                            <option>Frontend</option><option>Backend</option><option>Database</option>
+                            <option>Programming</option><option>Tools</option><option>General</option>
+                        </select>
+                    </label>
+                    <label class="full-field">Definition<textarea id="definition-input" rows="3" placeholder="Write a short and clear meaning..." required></textarea></label>
+                </div>
+                <button class="primary-btn" type="submit">Save flashcard</button>
+                <p class="form-message" id="form-message"></p>
+            </form>
+
+            <div class="toolbar">
+                <input id="search-input" class="search-input" type="search" placeholder="⌕  Search a term or definition...">
+                <select id="category-filter" class="filter-select">
+                    <option>All</option><option>Frontend</option><option>Backend</option>
+                    <option>Database</option><option>Programming</option><option>Tools</option><option>General</option>
+                </select>
+            </div>
+
+            <div class="cards-grid" id="cards-container"></div>
+            <p class="empty-state hidden" id="empty-state">No cards found. Try another search or add a new card.</p>
+        </section>
+        <footer>Made for curious minds <span>✦</span> Keep learning, keep building.</footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
